@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this protocol, please cite it as below."
+title: "Agent Handoff Tree: a Markdown protocol for multi-agent collaboration across nested workspaces"
+authors:
+  - family-names: "Huang"
+    given-names: "Mingrui"
+version: 0.1.0
+date-released: 2026-11-30
+license: MIT
+repository-code: "https://github.com/Mingrui-Huang2001/agent-handoff-tree"
+keywords:
+  - ai-agents
+  - multi-agent
+  - agents-md
+  - context-engineering
+  - agent-skills
+  - handoff

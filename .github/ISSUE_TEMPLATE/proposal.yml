@@ -1,0 +1,18 @@
+name: Proposal / 改进提议
+description: Suggest a change to the rule, skill or templates
+labels: ["proposal"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 遇到的问题
+      description: What went wrong or what is missing? Which agents were involved?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change / 建议的修改
+      description: Keep the global rule short. Explain why the change is worth its token cost.
+    validations:
+      required: true

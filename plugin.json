@@ -1,0 +1,6 @@
+{
+  "name": "handoff-tree",
+  "displayName": "Handoff Tree",
+  "version": "0.1.0",
+  "description": "Zero-dependency, Markdown-only protocol that lets multiple AI coding agents collaborate across nested folders and Git repos without overwriting each other, at near-constant token cost."
+}

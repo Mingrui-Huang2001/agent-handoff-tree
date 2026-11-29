@@ -1,0 +1,18 @@
+name: Bug / 问题反馈
+description: An agent did not follow the protocol, or the protocol caused a problem
+labels: ["bug"]
+body:
+  - type: input
+    id: agents
+    attributes:
+      label: Agents and versions / 使用的工具与版本
+      placeholder: "e.g. Devin + Antigravity 2.36 + Claude Code"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / 发生了什么
+      description: Include the relevant part of .agent-handoff.md or .sync-bus.md (remove private details).
+    validations:
+      required: true

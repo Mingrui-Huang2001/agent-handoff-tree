@@ -1,0 +1,13 @@
+# Agent Handoff Tree (`handoff-tree`)
+
+> A zero-dependency, Markdown-only protocol that lets multiple AI coding agents (Devin, Google Antigravity, Claude Code, Codex, Cursor, DeepSeek and others) collaborate across nested folders and Git repos without overwriting each other, at near-constant token cost. It pairs a per-project `.agent-handoff.md` (locks, stage gate, next steps) with a workspace-level `.sync-bus.md` (directed `From -> To` change notices).
+
+## Core files
+
+- [README](README.md) / [Chinese README](README.zh-CN.md)
+- [Global rule](rules/global-rule.md) / [Chinese global rule](rules/global-rule.zh-CN.md)
+- [Skill: handoff-tree](skills/handoff-tree/SKILL.md)
+- [Walkthrough example](skills/handoff-tree/examples/nested-workspace-walkthrough.md)
+- [Handoff template](skills/handoff-tree/templates/.agent-handoff.md)
+- [Cross-folder notice template](skills/handoff-tree/templates/.sync-bus.md)
+- [Health-check script](skills/handoff-tree/scripts/check-health.ps1)

@@ -1,0 +1,5 @@
+.agent-handoff.md
+!skills/handoff-tree/templates/.agent-handoff.md
+.DS_Store
+Thumbs.db
+*.bak*

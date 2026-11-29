@@ -1,0 +1,56 @@
+---
+name: handoff-tree
+description: Coordinate multiple AI coding agents across nested folders and Git repos without overwriting each other. Reconcile cross-folder change notices (.sync-bus.md), resolve conflicts, archive handled notices, run sync health checks, and search cold chat history on demand.
+---
+
+# Handoff Tree (Multi-Agent & Nested-Folder Relay)
+
+Load this skill when:
+1. Running a workspace-wide sync across nested folders (e.g., *"sync all projects"*, *"同步SEU"*);
+2. A folder has multiple `[pending]` notices in `.sync-bus.md` or a notice conflicts with current docs/code;
+3. Cleaning/archiving `.sync-bus.md` or running a sync health check (*"检查协作运行情况"*);
+4. Searching past agent chat transcripts by explicit user request.
+
+Companion files inside this skill folder:
+- Templates: [`templates/.agent-handoff.md`](templates/.agent-handoff.md), [`templates/.sync-bus.md`](templates/.sync-bus.md)
+- Always-on global rules: [`references/global-rule.md`](references/global-rule.md), [`references/global-rule.zh-CN.md`](references/global-rule.zh-CN.md)
+- Walkthrough example: [`examples/nested-workspace-walkthrough.md`](examples/nested-workspace-walkthrough.md)
+- Health-check helper: [`scripts/check-health.ps1`](scripts/check-health.ps1)
+
+---
+
+## 1. Workspace-Wide Sync (Low Token, High Signal)
+
+1. **Read `.sync-bus.md`, never blind-scan folders.** Read `[pending]` entries in `<ROOT>/.sync-bus.md`.
+2. **Group & verify authority.** Group by `To:` target and check each tag:
+   - `[directive]` / `[导师要求]`: authoritative requirement;
+   - `[verified]` / `[已核变更]`: confirmed fact or interface change;
+   - `[proposal]` / `[待定建议]`: unapproved idea—never propagate as a settled decision.
+3. **Read deeper only on conflicts.**
+   - Routine notices: read only the target folder's summary entry file and update the root dashboard / target inbox note.
+   - Conflicts: follow `Ref:` / `指针:` to read the exact source section and propose concrete trade-offs to the user.
+4. **Consume & archive.** Append handled targets to `Done:`. Once all `To:` targets appear in `Done:`, move the entry to `<ROOT>/.sync-bus-archive.md` so active `.sync-bus.md` stays ≤ 30 lines.
+
+## 2. Cross-Folder Notice Format
+
+Write to `.sync-bus.md` **only** when a change materially affects other folders (never for local bug/typo fixes):
+
+```markdown
+- [pending] YYYY-MM-DD | <Agent> | [directive|verified|proposal]
+  From: `<source-folder>` -> To: `<target-folder-1>`, `<target-folder-2>`
+  Change: <substantive change> | Impact: <action needed or conflict risk> | Ref: `<exact file path>`
+  Done: <consumed targets>
+```
+
+## 3. Sync Health Check (Read-Only Audit)
+
+When asked to check collaboration health (*"检查协作运行情况"*), run `scripts/check-health.ps1 -Root <ROOT>` (or inspect manually) without modifying files:
+1. **Stale handoffs**: `.agent-handoff.md` older than latest `git log` commit or modified project files.
+2. **Broken locks**: any *Locked* item reverted or refactored without user approval.
+3. **Low-signal notices**: `.sync-bus.md` entries missing `Impact`/`Ref` or stuck `[pending]` > 7 days.
+4. **Misplaced files**: any `.agent-handoff.md` accidentally created inside source, docs, or release subfolders.
+5. **User notes**: check `local-only/FEEDBACK.md` if present, then report `Problem -> Which agent/rule -> Suggested tweak`.
+
+## 4. Cold-Tier Chat Lookup (Only When Explicitly Asked)
+
+Never read raw chat logs by default. When requested, search summaries first (Devin `%APPDATA%\Devin\cli\summaries\`, Antigravity `~/.gemini/antigravity/conversation_summaries.db`), then extract only matching keyword snippets.
