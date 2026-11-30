@@ -17,5 +17,5 @@ Applies to any AI agent sharing this local workspace with other agents.
 - **Locks**: when `Stage: plan-pending`, review only and edit no code until the user says to execute. Never revert, overwrite, or refactor *Locked* items without user consent.
 - **Before finishing (only when files changed)**:
   1. Overwrite HANDOFF (≤ 40 lines): agent, time, stage, transient changes, locked items, next steps, last verification. Do not duplicate long-term project docs.
-  2. Only if other folders are affected (new requirement, interface/convention change, milestone), append one `[pending]` entry to INBOX (append-only; never edit other projects' files).
+  2. Only when a confirmed change affects other folders (new requirement, interface/convention change, milestone), append a concise `[pending]` entry to INBOX (keep unconfirmed drafts in local HANDOFF; split by target if ≥ 3 independent targets; append-only; never edit other projects' files).
 - **History (cold tier)**: never read past chat transcripts by default; search summaries by keyword only when explicitly asked.

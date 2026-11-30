@@ -33,12 +33,15 @@ Companion files inside this skill folder:
 
 ## 2. Cross-Folder Notice Format
 
-Write to `.sync-bus.md` **only** when a change materially affects other folders (never for local bug/typo fixes):
+Write to `.sync-bus.md` **only** when a **confirmed, settled** change materially affects other folders (never for local bug/typo fixes, and never for unconfirmed drafts—keep pending-confirmation drafts in the source folder's `.agent-handoff.md` until confirmed):
+
+- Keep `Change:` to a 1-sentence high-signal summary and put details in `Ref:`.
+- If a change affects ≥ 3 targets with independent schedules, split it into per-target (or closely coupled) short entries so each target can consume and archive without blocking others.
 
 ```markdown
 - [pending] YYYY-MM-DD | <Agent> | [directive|verified|proposal]
   From: `<source-folder>` -> To: `<target-folder-1>`, `<target-folder-2>`
-  Change: <substantive change> | Impact: <action needed or conflict risk> | Ref: `<exact file path>`
+  Change: <1-sentence substantive change> | Impact: <action needed or conflict risk> | Ref: `<exact file path>`
   Done: <consumed targets>
 ```
 
