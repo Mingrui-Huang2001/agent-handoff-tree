@@ -1,12 +1,12 @@
 ---
 name: handoff-tree
-description: Coordinate multiple AI coding agents across nested folders and Git repos without overwriting each other. Reconcile cross-folder change notices (.sync-bus.md), resolve conflicts, archive handled notices, run sync health checks, and search cold chat history on demand.
+description: Coordinate multiple AI coding agents across nested folders and Git repos without overwriting each other. Reconcile cross-folder change notices (.sync-bus.md), bundle cross-folder deliverables and workspace checkpoints, resolve conflicts, archive handled notices, run sync health checks, and search cold chat history on demand.
 ---
 
 # Handoff Tree (Multi-Agent & Nested-Folder Relay)
 
 Load this skill when:
-1. Running a workspace-wide sync across nested folders (e.g., *"sync all projects"*, *"同步SEU"*);
+1. Running a workspace-wide sync, checkpoint, or deliverable rollup across nested folders (e.g., *"sync all projects"*, *"bundle weekly deliverables"*, *"同步全盘"*, *"打包本周汇报"*);
 2. A folder has multiple `[pending]` notices in `.sync-bus.md` or a notice conflicts with current docs/code;
 3. Cleaning/archiving `.sync-bus.md` or running a sync health check (*"检查协作运行情况"*);
 4. Searching past agent chat transcripts by explicit user request.
@@ -31,12 +31,21 @@ Companion files inside this skill folder:
    - Conflicts: follow `Ref:` / `指针:` to read the exact source section and propose concrete trade-offs to the user.
 4. **Consume & archive.** Append handled targets to `Done:`. Once all `To:` targets appear in `Done:`, move the entry to `<ROOT>/.sync-bus-archive.md` so active `.sync-bus.md` stays ≤ 30 lines.
 
-## 2. Cross-Folder Notice Format
+## 2. Checkpoint & Deliverable Rollup (Copy-Only Hub)
+
+1. **Subfolder capture**: Whenever work in a subfolder produces external deliverables (including interim/milestone files) or polished outbound descriptions/messages, record the exact relative file paths and accompanying 1-line note (or draft path) under `Deliverables / Outbound` in local `.agent-handoff.md`.
+2. **Root bundle & checkpoint**: When triggered at `<ROOT>` (e.g., end-of-sprint or weekly hand-in), create a dated rollup folder at the workspace's designated reporting hub:
+   - **Copy** finalized deliverables from active subfolders into the bundle (skip temporary preview artifacts; never move or alter subfolder originals so each subfolder remains the single source of truth).
+   - **Assemble outbound summary/messages** by stitching each subfolder's recorded outbound notes and verifying that every referenced filename matches the copied files.
+   - **Write a workspace checkpoint** recording current stage, formal/interim outputs, and deferred tasks across folders, while reconciling `.sync-bus.md` and the root dashboard in the same pass.
+
+## 3. Cross-Folder Notice Format
 
 Write to `.sync-bus.md` **only** when a **confirmed, settled** change materially affects other folders (never for local bug/typo fixes, and never for unconfirmed drafts—keep pending-confirmation drafts in the source folder's `.agent-handoff.md` until confirmed):
 
 - Keep `Change:` to a 1-sentence high-signal summary and put details in `Ref:`.
 - If a change affects ≥ 3 targets with independent schedules, split it into per-target (or closely coupled) short entries so each target can consume and archive without blocking others.
+- **Path refactors / folder moves**: When moving or renaming shared folders/files across the tree, immediately update all active path references across affected folders (skipping immutable historical transcripts/archives), record the `Old -> New` mapping and reason in local `.agent-handoff.md`, and append a concise `[verified]` notice in `.sync-bus.md` so downstream agents know why paths changed.
 
 ```markdown
 - [pending] YYYY-MM-DD | <Agent> | [directive|verified|proposal]
@@ -45,7 +54,7 @@ Write to `.sync-bus.md` **only** when a **confirmed, settled** change materially
   Done: <consumed targets>
 ```
 
-## 3. Sync Health Check (Read-Only Audit)
+## 4. Sync Health Check (Read-Only Audit)
 
 When asked to check collaboration health (*"检查协作运行情况"*), run `scripts/check-health.ps1 -Root <ROOT>` (or inspect manually) without modifying files:
 1. **Stale handoffs**: `.agent-handoff.md` older than latest `git log` commit or modified project files.
@@ -54,6 +63,6 @@ When asked to check collaboration health (*"检查协作运行情况"*), run `sc
 4. **Misplaced files**: any `.agent-handoff.md` accidentally created inside source, docs, or release subfolders.
 5. **User notes**: check `local-only/FEEDBACK.md` if present, then report `Problem -> Which agent/rule -> Suggested tweak`.
 
-## 4. Cold-Tier Chat Lookup (Only When Explicitly Asked)
+## 5. Cold-Tier Chat Lookup (Only When Explicitly Asked)
 
 Never read raw chat logs by default. When requested, search summaries first (Devin `%APPDATA%\Devin\cli\summaries\`, Antigravity `~/.gemini/antigravity/conversation_summaries.db`), then extract only matching keyword snippets.

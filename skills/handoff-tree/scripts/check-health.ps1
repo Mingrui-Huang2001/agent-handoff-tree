@@ -32,8 +32,8 @@ if (Test-Path $bus) {
     }
   }
 
-  # Check Ref: / 指针: paths exist under Root
-  $refMatches = [regex]::Matches($clean, '(?:Ref|指针)\s*[:：]\s*`([^`]+)`')
+  # Check Ref: / 指针: paths exist under Root (ASCII \u escapes for PS 5.1 compatibility)
+  $refMatches = [regex]::Matches($clean, '(?:Ref|\u6307\u9488)\s*[:\uFF1A]\s*`([^`]+)`')
   foreach ($m in $refMatches) {
     $relRef = $m.Groups[1].Value.Trim()
     $fullRef = Join-Path $Root $relRef
