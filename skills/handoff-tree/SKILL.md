@@ -6,7 +6,7 @@ description: Coordinate multiple AI coding agents across nested folders and Git 
 # Handoff Tree (Multi-Agent & Nested-Folder Relay)
 
 Load this skill when:
-1. Running a workspace-wide sync, checkpoint, or deliverable rollup across nested folders (e.g., *"sync all projects"*, *"bundle weekly deliverables"*, *"同步全盘"*, *"打包本周汇报"*);
+1. Running a workspace-wide sync, checkpoint, deliverable rollup, or post-meeting staging reconcile across nested folders (e.g., *"sync all projects"*, *"bundle weekly deliverables"*, *"reconcile desktop"*, *"同步全盘"*, *"打包本周汇报"*, *"整理桌面"*);
 2. A folder has multiple `[pending]` notices in `.sync-bus.md` or a notice conflicts with current docs/code;
 3. Cleaning/archiving `.sync-bus.md` or running a sync health check (*"检查协作运行情况"*);
 4. Searching past agent chat transcripts by explicit user request.
@@ -38,6 +38,10 @@ Companion files inside this skill folder:
    - **Copy** finalized deliverables from active subfolders into the bundle (skip temporary preview artifacts; never move or alter subfolder originals so each subfolder remains the single source of truth).
    - **Assemble outbound summary/messages** by stitching each subfolder's recorded outbound notes and verifying that every referenced filename matches the copied files.
    - **Write a workspace checkpoint** recording current stage, formal/interim outputs, and deferred tasks across folders, while reconciling `.sync-bus.md` and the root dashboard in the same pass.
+3. **Staging / desktop reconcile (post-meeting return loop)**: When triggered to clean up a temporary presentation or staging folder (e.g., Desktop), skip shortcuts, system files, and unrelated personal items; compare workspace-related files by SHA-256 hash and content diff, and **present a confirmation table before taking any destructive or move action**:
+   - **Exact copies (identical SHA-256)**: move to Recycle Bin / Trash upon approval.
+   - **Modified / annotated files or meeting notes**: archive into the target subfolder without overwriting locked originals, and distill feedback into next-sprint tasks / starter prompts logged in the root backlog and `.sync-bus.md`.
+   - **New files**: move to the matching subfolder (or propose creating an appropriate subfolder) upon approval.
 
 ## 3. Cross-Folder Notice Format
 
