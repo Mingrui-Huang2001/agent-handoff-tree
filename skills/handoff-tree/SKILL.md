@@ -43,12 +43,14 @@ Companion files inside this skill folder:
    - **Modified / annotated files or meeting notes**: archive into the target subfolder without overwriting locked originals, and distill feedback into next-sprint tasks / starter prompts logged in the root backlog and `.sync-bus.md`.
    - **New files**: move to the matching subfolder (or propose creating an appropriate subfolder) upon approval.
 
-## 3. Cross-Folder Notice Format
+## 3. Cross-Folder Notice Format & Targeted Action Pull
 
 Write to `.sync-bus.md` **only** when a **confirmed, settled** change materially affects other folders (never for local bug/typo fixes, and never for unconfirmed drafts—keep pending-confirmation drafts in the source folder's `.agent-handoff.md` until confirmed):
 
 - Keep `Change:` to a 1-sentence high-signal summary and put details in `Ref:`.
 - If a change affects ≥ 3 targets with independent schedules, split it into per-target (or closely coupled) short entries so each target can consume and archive without blocking others.
+- **Zero-copy targeted action sheets**: When a single weekly/sprint action sheet holds starter prompts for multiple subfolders, keep them in one human-readable file and tag each section heading with `[target: <relative-path>]` (e.g., `### [target: subproject-a] Weekly focus`). Point `.sync-bus.md`'s `Ref:` to that sheet so opening any subfolder and saying *"continue"* pulls **only** the matching `[target: ...]` section (strictly ignoring other folders' sections) and marks `Done:` upon completion.
+- **Zero-config nested workspaces**: Even in brand-new parent folders without `.sync-bus.md`, each independent subproject maintains its own `.agent-handoff.md` (created automatically on first edit or settled plan). Opening the parent folder shallow-scans existing `.agent-handoff.md` cards 1–2 levels down (never source code) so *"continue"* works seamlessly both top-down and bottom-up.
 - **Path refactors / folder moves**: When moving or renaming shared folders/files across the tree, immediately update all active path references across affected folders (skipping immutable historical transcripts/archives), record the `Old -> New` mapping and reason in local `.agent-handoff.md`, and append a concise `[verified]` notice in `.sync-bus.md` so downstream agents know why paths changed.
 
 ```markdown
