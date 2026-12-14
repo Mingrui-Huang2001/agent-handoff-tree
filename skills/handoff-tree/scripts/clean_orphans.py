@@ -207,6 +207,46 @@ def scan_orphan_conversations(
                 "sizeBytes": sz,
             }
 
+    # Pass 1b: Live Antigravity Language Server check (catches sidebar conversations bound to dead projects)
+    addr = os.environ.get("ANTIGRAVITY_LS_ADDRESS", "").strip()
+    token = os.environ.get("ANTIGRAVITY_CSRF_TOKEN", "").strip()
+    if addr and token:
+        try:
+            req = urllib.request.Request(
+                f"http://{addr}/product.v1.ConversationService/ListConversations",
+                data=json.dumps({"pageSize": 100, "includeArchived": True}).encode("utf-8"),
+                method="POST",
+                headers={
+                    "Content-Type": "application/json",
+                    "Connect-Protocol-Version": "1",
+                    "x-antigravity-csrf-token": token,
+                },
+            )
+            with urllib.request.urlopen(req, timeout=3.0) as resp:
+                live_data = json.loads(resp.read().decode("utf-8"))
+            for c in live_data.get("conversations", []):
+                cid = str(c.get("id") or "").strip()
+                if not SAFE_ID_RE.match(cid) or cid in protected_ids or cid in orphans:
+                    continue
+                meta = c.get("metadata") or {}
+                if meta.get("parentConversationId"):
+                    parent_map[cid] = str(meta["parentConversationId"])
+                pid = str(meta.get("projectId") or "")
+                proj_info = all_projects.get(pid)
+                if proj_info and proj_info.get("dead"):
+                    targets = conv_disk_targets(cid)
+                    sz = sum(dir_or_file_size(t) for t in targets)
+                    title = (c.get("annotations") or {}).get("title") or (c.get("state") or {}).get("summary") or ""
+                    orphans[cid] = {
+                        "id": cid,
+                        "title": title,
+                        "deadPath": proj_info["folder"],
+                        "reason": "live_ls_dead_project",
+                        "sizeBytes": sz,
+                    }
+        except Exception:
+            pass
+
     # Pass 2: Subagent / child conversations whose root parent is an orphan
     changed = True
     while changed:
@@ -347,6 +387,7 @@ def apply_cleanup(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Clean orphaned AI conversations & dead IDE workspace caches.")
+    parser.add_argument("--dry-run", action="store_true", help="Preview orphan items without deleting (default).")
     parser.add_argument("--apply", action="store_true", help="Execute deletion (default is dry-run preview).")
     parser.add_argument("--protect-id", action="append", default=[], help="Conversation ID(s) to protect.")
     args = parser.parse_args()
