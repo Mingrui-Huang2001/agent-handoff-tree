@@ -1,6 +1,6 @@
 ---
 name: handoff-tree
-description: Coordinate multiple AI coding agents across nested folders and Git repos without overwriting each other. Reconcile cross-folder change notices (.sync-bus.md), bundle cross-folder deliverables and workspace checkpoints, resolve conflicts, archive handled notices, run sync health checks, and search cold chat history on demand.
+description: Coordinate multiple AI coding agents across nested folders and Git repos without overwriting each other. Reconcile cross-folder change notices (.sync-bus.md), bundle cross-folder deliverables and workspace checkpoints, refactor folder structures with legacy skill/runtime pruning, purge orphaned conversations and dead IDE caches, and search cold chat history on demand.
 ---
 
 # Handoff Tree (Multi-Agent & Nested-Folder Relay)
@@ -9,13 +9,14 @@ Load this skill when:
 1. Running a workspace-wide sync, checkpoint, deliverable rollup, or post-meeting staging reconcile across nested folders (e.g., *"sync all projects"*, *"bundle weekly deliverables"*, *"reconcile desktop"*, *"同步全盘"*, *"打包本周汇报"*, *"整理桌面"*);
 2. A folder has multiple `[pending]` notices in `.sync-bus.md` or a notice conflicts with current docs/code;
 3. Cleaning/archiving `.sync-bus.md` or running a sync health check (*"检查协作运行情况"*);
-4. Searching past agent chat transcripts by explicit user request.
+4. Refactoring/renaming folder hierarchies (e.g., normalizing localized folders to concise English layouts) or purging orphaned AI conversations & dead IDE workspace caches (*"清理幽灵对话"*, *"清理死缓存"*, *"clean orphan chats"*);
+5. Searching past agent chat transcripts by explicit user request.
 
 Companion files inside this skill folder:
 - Templates: [`templates/.agent-handoff.md`](templates/.agent-handoff.md), [`templates/.sync-bus.md`](templates/.sync-bus.md)
 - Always-on global rules: [`references/global-rule.md`](references/global-rule.md), [`references/global-rule.zh-CN.md`](references/global-rule.zh-CN.md)
 - Walkthrough example: [`examples/nested-workspace-walkthrough.md`](examples/nested-workspace-walkthrough.md)
-- Health-check helper: [`scripts/check-health.ps1`](scripts/check-health.ps1)
+- Health-check & orphan-GC helpers: [`scripts/check-health.ps1`](scripts/check-health.ps1), [`scripts/clean_orphans.py`](scripts/clean_orphans.py)
 
 ---
 
@@ -72,3 +73,17 @@ When asked to check collaboration health (*"检查协作运行情况"*), run `sc
 ## 5. Cold-Tier Chat Lookup (Only When Explicitly Asked)
 
 Never read raw chat logs by default. When requested, search summaries first (Devin `%APPDATA%\Devin\cli\summaries\`, Antigravity `~/.gemini/antigravity/conversation_summaries.db`), then extract only matching keyword snippets.
+
+## 6. Deep Folder Refactor, Dynamic `_outputs/`, & Orphan Cache GC
+
+1. **Deep structural refactor (never a cosmetic outer rename alone)**:
+   - Use **singular category nouns + zero hyphens** for top-level domain folders, `_docs/` pinned at row 1 for genuinely shared cross-project templates/rules/scripts (return project-specific references to each project's own `inputs/`), and `<id><word>` for subprojects.
+   - Enforce **`_outputs/` as a dynamic latest-only deliverable window**: keep only the current active finalized deliverables at the top of `_outputs/` (no nested historical date trees); whenever a newer round supersedes them, retire the previous deliverables into `work/`. Keep completed/published projects in place so cross-project links never break; strip abandoned non-projects out of the numbering sequence.
+   - **Mandatory legacy & runtime slimming**: audit and remove expired/bloated early skills, stale JSON state schemas, and embedded heavy runtimes (portable Python/Node, virtualenvs, portable CAD/GUI apps) to the OS Recycle Bin / external runtime roots (keeping only lightweight `requirements*.txt` / lock manifests).
+   - Run a workspace-wide markdown/script link check (`0` broken links required) after updating active references.
+2. **One-command Orphan Conversation & Dead IDE Cache GC**:
+   - Renaming or deleting workspace folders leaves orphaned AI conversations (`~/.gemini/antigravity/brain/<id>`, `conversations/<id>.db`), stale project registry files (`~/.gemini/config/projects/*.json`), and dead IDE `workspaceStorage` folders (`%APPDATA%/{Code,Antigravity}/User/workspaceStorage`).
+   - Whenever completing a folder rename refactor, or whenever the user triggers cleanup (*"清理幽灵对话"*, *"清理死缓存"*, *"清理失效路径对话"*, *"clean orphans"*), run:
+     - Preview: `python "<this-skill-dir>/scripts/clean_orphans.py"`
+     - Execute: `python "<this-skill-dir>/scripts/clean_orphans.py" --apply --protect-id <current-conversation-id>`
+   - Safety: `clean_orphans.py` automatically protects the active conversation and skips unmounted external drives.

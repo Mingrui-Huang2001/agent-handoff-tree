@@ -1,4 +1,4 @@
-param(
+﻿param(
   [string]$Root = (Get-Location).Path
 )
 
@@ -64,4 +64,12 @@ foreach ($h in $handoffs) {
   if ($newest -and (($newest.LastWriteTime - $h.LastWriteTime).TotalSeconds -gt 60)) {
     Write-Host "  [STALE] $($h.FullName) older than $($newest.Name) ($($newest.LastWriteTime.ToString('yyyy-MM-dd HH:mm')))" -ForegroundColor Yellow
   }
+}
+
+
+# 3. Read-only Orphan Conversation & Dead IDE Workspace Cache Audit
+$cleanPy = Join-Path $PSScriptRoot "clean_orphans.py"
+if ((Test-Path -LiteralPath $cleanPy) -and (Get-Command python -ErrorAction SilentlyContinue)) {
+  Write-Host ""
+  python $cleanPy
 }
