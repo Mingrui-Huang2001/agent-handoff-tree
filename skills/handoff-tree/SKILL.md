@@ -76,7 +76,10 @@ Never read raw chat logs by default. When requested, search summaries first (Dev
 
 ## 6. Deep Folder Refactor, Dynamic `_outputs/`, & Orphan Cache GC
 
-1. **Deep structural refactor (never a cosmetic outer rename alone)**:
+1. **Relative-path portability & controlled vocabulary (rename-proof design)**:
+   - Inside any subproject, docs and scripts must resolve sibling/parent resources via relative paths (`../`, `Path(__file__).resolve().parents[...]`) rather than hardcoding absolute drive paths or the subproject's own directory name. Cross-project notes should cite stable project IDs routed through the root/category `README.md` hub instead of deep-linking internal subfolder paths, so renaming a subproject later requires zero internal edits and only 1–2 hub-line updates.
+   - Maintain a **strict one-word-one-meaning vocabulary** across all sibling categories (e.g., `_docs/`, `_outputs/` + `message.md`, `docs/{status,direction,style}.md`, `local/ledger.md`, `models/` + `vectors/`, `src/`, `work/{rounds,weeks,runs,drafts,practice}`) so an agent never confuses terms across domains.
+2. **Deep structural refactor (never a cosmetic outer rename alone)**:
    - Use **singular category nouns + zero hyphens** for top-level domain folders, `_docs/` pinned at row 1 for genuinely shared cross-project templates/rules/scripts (return project-specific references to each project's own `inputs/`), and `<id><word>` for subprojects.
    - Enforce **`_outputs/` as a dynamic latest-only deliverable window**: keep only the current active finalized deliverables at the top of `_outputs/` (no nested historical date trees); whenever a newer round supersedes them, retire the previous deliverables into `work/`. Keep completed/published projects in place so cross-project links never break; strip abandoned non-projects out of the numbering sequence.
    - **Mandatory legacy & runtime slimming**: audit and remove expired/bloated early skills, stale JSON state schemas, and embedded heavy runtimes (portable Python/Node, virtualenvs, portable CAD/GUI apps) to the OS Recycle Bin / external runtime roots (keeping only lightweight `requirements*.txt` / lock manifests).
