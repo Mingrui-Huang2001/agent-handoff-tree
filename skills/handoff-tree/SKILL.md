@@ -72,7 +72,7 @@ When asked to check collaboration health (*"检查协作运行情况"*), run `sc
 
 ## 5. Cold-Tier Chat Lookup (Only When Explicitly Asked)
 
-Never read raw chat logs by default. When requested, search summaries first (Devin `%APPDATA%\Devin\cli\summaries\`, Antigravity `~/.gemini/antigravity/conversation_summaries.db`), then extract only matching keyword snippets.
+Never read raw chat logs by default. When requested, search the active Primary Agent's local summary store first, then extract only matching keyword snippets.
 
 ## 6. Deep Folder Refactor, Dynamic `_outputs/`, & Orphan Cache GC
 
