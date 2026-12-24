@@ -1,6 +1,6 @@
 # Agent Handoff Tree (`handoff-tree`)
 
-**A zero-dependency, Markdown-only protocol that lets multiple AI coding agents — Devin, Google Antigravity, Claude Code, Codex, Cursor, DeepSeek and others — collaborate across nested folders and Git repos without overwriting each other, at near-constant token cost.**
+**A zero-dependency, Markdown-only protocol that lets a Primary AI (such as Google Antigravity) and Secondary AI models / agents (Claude Code, Codex, Cursor, DeepSeek, and others) collaborate across nested folders and Git repos without overwriting each other, at near-constant token cost.**
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -61,7 +61,7 @@ flowchart LR
 | Google Antigravity | Clone into `~/.gemini/config/plugins/handoff-tree/` (repo root is a valid plugin) |
 | Claude Code | Append `rules/global-rule.md` to `~/.claude/CLAUDE.md`; copy `skills/handoff-tree/` to `~/.claude/skills/` |
 | Codex | Append `rules/global-rule.md` to `~/.codex/AGENTS.md`; copy `skills/handoff-tree/` to `~/.codex/skills/` |
-| Devin, Cursor, DeepSeek, others | Paste into global rules / custom instructions; copy `skills/handoff-tree/` into the agent's skills folder |
+| Cursor, DeepSeek, Secondary AI models | Paste into global rules / custom instructions; copy `skills/handoff-tree/` into the agent's skills folder |
 
 2. Create the cross-folder notice file at your workspace root:
 

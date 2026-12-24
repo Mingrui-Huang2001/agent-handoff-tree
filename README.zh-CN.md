@@ -1,6 +1,6 @@
 # Agent Handoff Tree（`handoff-tree`）
 
-**一套零依赖、纯 Markdown 的多 Agent 接力协作协议：让 Devin、Google Antigravity、Claude Code、Codex、Cursor、DeepSeek 等多个 AI 工具在多层嵌套文件夹与 Git 仓库中无缝接力，互不覆盖改崩，Token 开销近乎恒定。**
+**一套零依赖、纯 Markdown 的主副 AI 接力协作协议：让主 AI（如 Google Antigravity）与副 AI / 副模型（Claude Code、Codex、Cursor、DeepSeek 等）在多层嵌套文件夹与 Git 仓库中无缝接力，互不覆盖改崩，Token 开销近乎恒定。**
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
